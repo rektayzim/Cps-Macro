@@ -42,4 +42,4 @@ Outputs a single-file `CPSMacro.exe` and `SHA256SUMS.txt` in `dist/`.
 
 ## License
 
-[MIT](LICENSE) — © 2026 rektayzim
+[GPL](LICENSE) — © 2026 rektayzim
