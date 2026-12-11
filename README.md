@@ -9,7 +9,7 @@ Built with Python 3, Tkinter, and direct Win32 API calls (`SetWindowsHookExW` / 
 - **Hold-to-Click Engine:** When enabled, holds down the left mouse button to click continuously at the target rate and stops the instant you release it.
 - **High-Precision Timing:** Uses `perf_counter` with hybrid sleep/spin-wait for stable 1–100 CPS output (quick presets: `10`, `15`, `20`, `30`, `50`).
 - **Random Jitter:** Adjustable `0% – 30%` interval variance for more natural click timing.
-- **Live CPS Counter:** Real-time measured clicks per second and status indicator (`KAPALI` / `HAZIR` / `TIKLIYOR`).
+- **Live CPS Counter:** Real-time measured clicks per second and status indicator (`OFF` / `READY` / `CLICKING`).
 - **Customizable Hotkey:** Defaults to `F6` and can be rebound to any key from the UI (`ESC` to cancel).
 - **Safe UI Guard:** Automatically pauses clicking whenever the cursor is over the CPS Macro window.
 - **Persistent Settings:** Preferences are saved automatically to `%APPDATA%\CPSMacro\config.json`.
@@ -42,4 +42,4 @@ Outputs a single-file `CPSMacro.exe` and `SHA256SUMS.txt` in `dist/`.
 
 ## License
 
-[GPL3](LICENSE) — © 2026 rektayzim
+[MIT](LICENSE) — © 2026 rektayzim
