@@ -1,6 +1,6 @@
 """
-CPS Macro - Sol Tık Basılı Tutma (Hold-to-Click) Otomatik Tıklayıcı
-Sıfır harici bağımlılık: Python 3 + tkinter + Win32 API (ctypes)
+CPS Macro - Hold-to-Click Auto Clicker for Windows
+Zero third-party dependencies: Python 3 + tkinter + Win32 API (ctypes)
 """
 
 from __future__ import annotations
@@ -454,7 +454,7 @@ class MacroApp:
 
         self.status_badge = tk.Label(
             header,
-            text="KAPALI",
+            text="OFF",
             font=("Segoe UI", 9, "bold"),
             fg=MUTED,
             bg=SURFACE,
@@ -479,7 +479,7 @@ class MacroApp:
 
         tk.Label(
             left_col,
-            text="ANLIK CPS",
+            text="LIVE CPS",
             font=("Segoe UI", 8, "bold"),
             fg=MUTED,
             bg=SURFACE,
@@ -499,7 +499,7 @@ class MacroApp:
 
         self.toggle_btn = tk.Button(
             right_col,
-            text="BAŞLAT",
+            text="START",
             font=("Segoe UI", 10, "bold"),
             fg="#FFFFFF",
             bg=ACCENT,
@@ -515,7 +515,7 @@ class MacroApp:
 
         tk.Label(
             right_col,
-            text="Sol tıka basılı tutunca çalışır",
+            text="Hold left click to auto-click",
             font=("Segoe UI", 8),
             fg=MUTED,
             bg=SURFACE,
@@ -535,7 +535,7 @@ class MacroApp:
 
         tk.Label(
             cps_top,
-            text="Hedef CPS",
+            text="Target CPS",
             font=("Segoe UI", 10, "bold"),
             fg=TEXT,
             bg=SURFACE,
@@ -602,7 +602,7 @@ class MacroApp:
 
         tk.Label(
             j_top,
-            text="Rastgele Sapma (Jitter)",
+            text="Random Jitter",
             font=("Segoe UI", 9, "bold"),
             fg=TEXT,
             bg=SURFACE,
@@ -610,7 +610,7 @@ class MacroApp:
 
         self.jitter_label = tk.Label(
             j_top,
-            text=f"±%{self.jitter_var.get()}",
+            text=f"±{self.jitter_var.get()}%",
             font=("Consolas", 10, "bold"),
             fg=MUTED,
             bg=SURFACE,
@@ -642,7 +642,7 @@ class MacroApp:
 
         tk.Label(
             hk_row,
-            text="Aç/Kapat Kısayolu",
+            text="Toggle Hotkey",
             font=("Segoe UI", 9),
             fg=TEXT,
             bg=SURFACE,
@@ -666,7 +666,7 @@ class MacroApp:
 
         top_check = tk.Checkbutton(
             b_inner,
-            text="Pencereyi her zaman üstte tut",
+            text="Always on top",
             variable=self.topmost_var,
             command=self._on_topmost_change,
             font=("Segoe UI", 9),
@@ -704,7 +704,7 @@ class MacroApp:
     def _on_jitter_slider(self, val: str) -> None:
         iv = max(0, min(30, int(round(float(val)))))
         self.jitter_var.set(iv)
-        self.jitter_label.config(text=f"±%{iv}")
+        self.jitter_label.config(text=f"±{iv}%")
         self.engine.jitter_pct = float(iv)
         self._persist()
 
@@ -721,7 +721,7 @@ class MacroApp:
 
     def _start_hotkey_capture(self) -> None:
         self.engine.capturing_hotkey = True
-        self.hotkey_btn.config(text="Tuşa bas...", bg=AMBER, fg="#111111")
+        self.hotkey_btn.config(text="Press a key...", bg=AMBER, fg="#111111")
 
     def _on_hotkey_captured(self, vk: int) -> None:
         def _update():
@@ -731,20 +731,20 @@ class MacroApp:
 
     def _refresh_toggle_ui(self) -> None:
         if self.engine.enabled:
-            self.toggle_btn.config(text="DURDUR", bg=RED, activebackground="#DC2626")
+            self.toggle_btn.config(text="STOP", bg=RED, activebackground="#DC2626")
         else:
-            self.toggle_btn.config(text="BAŞLAT", bg=ACCENT, activebackground=ACCENT_HOVER)
+            self.toggle_btn.config(text="START", bg=ACCENT, activebackground=ACCENT_HOVER)
 
     def _poll_ui(self) -> None:
         cps = self.engine.get_measured_cps()
         self.live_cps_label.config(text=str(cps))
 
         if not self.engine.enabled:
-            self.status_badge.config(text="KAPALI", fg=MUTED, highlightbackground=BORDER)
+            self.status_badge.config(text="OFF", fg=MUTED, highlightbackground=BORDER)
         elif self.engine.is_clicking_now():
-            self.status_badge.config(text="TIKLIYOR", fg=GREEN, highlightbackground=GREEN)
+            self.status_badge.config(text="CLICKING", fg=GREEN, highlightbackground=GREEN)
         else:
-            self.status_badge.config(text="HAZIR", fg=AMBER, highlightbackground=AMBER)
+            self.status_badge.config(text="READY", fg=AMBER, highlightbackground=AMBER)
 
         self.root.after(60, self._poll_ui)
 
