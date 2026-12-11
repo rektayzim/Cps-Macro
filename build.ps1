@@ -15,7 +15,7 @@ python -m PyInstaller `
     --onefile `
     --name "CPSMacro" `
     --icon (Join-Path $Root "icon.ico") `
-    --add-data "icon.ico;." `
+    --add-data "$(Join-Path $Root 'icon.ico');." `
     --version-file (Join-Path $Root "version_info.txt") `
     --distpath (Join-Path $Root "dist") `
     --workpath (Join-Path $Root "build\work") `
